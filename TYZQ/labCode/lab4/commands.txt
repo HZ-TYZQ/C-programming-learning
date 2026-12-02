@@ -1,0 +1,61 @@
+Lab 4 Secret Courier
+Working directory: base_code/lab4/
+Open this file in VS Code. Copy and run one command at a time; compile successfully before running.
+
+macOS zsh
+
+Exercise A
+clang -Wall -Wextra -std=c11 test_cipher.c cipher.c -o test_cipher
+./test_cipher
+
+B1: after adding both record types and all three declarations to courier.h,
+check the header (success has no output)
+clang -std=c11 -Werror -Wstrict-prototypes -fsyntax-only test_packet.c
+
+B2: test packet_checksum after filling all three parameter lists from the
+B1 table and implementing the packet_checksum body
+clang -Wall -Wextra -std=c11 test_packet.c packet.c cipher.c -o test_packet
+./test_packet --checksum
+
+Exercise B: rebuild and run all packet tests after completing the builders
+clang -Wall -Wextra -std=c11 test_packet.c packet.c cipher.c -o test_packet
+./test_packet
+
+Exercise B application
+clang -Wall -Wextra -std=c11 send.c support.c packet.c cipher.c -o send
+./send sent.txt KEY "Meet at the library."
+
+Unassessed Check Points (run from the same lab folder)
+clang -Wall -Wextra -std=c11 check_points/01_bit_windows.c -o checkpoint_01
+./checkpoint_01
+clang -Wall -Wextra -std=c11 check_points/02_global_position.c -o checkpoint_02
+./checkpoint_02
+
+Windows MSYS2 UCRT64 Bash
+
+Exercise A
+gcc -Wall -Wextra -std=c11 test_cipher.c cipher.c -o test_cipher.exe
+./test_cipher.exe
+
+B1: after adding both record types and all three declarations to courier.h,
+check the header (success has no output)
+gcc -std=c11 -Werror -Wstrict-prototypes -fsyntax-only test_packet.c
+
+B2: test packet_checksum after filling all three parameter lists from the
+B1 table and implementing the packet_checksum body
+gcc -Wall -Wextra -std=c11 test_packet.c packet.c cipher.c -o test_packet.exe
+./test_packet.exe --checksum
+
+Exercise B: rebuild and run all packet tests after completing the builders
+gcc -Wall -Wextra -std=c11 test_packet.c packet.c cipher.c -o test_packet.exe
+./test_packet.exe
+
+Exercise B application
+gcc -Wall -Wextra -std=c11 send.c support.c packet.c cipher.c -o send.exe
+./send.exe sent.txt KEY "Meet at the library."
+
+Unassessed Check Points (run from the same lab folder)
+gcc -Wall -Wextra -std=c11 check_points/01_bit_windows.c -o checkpoint_01.exe
+./checkpoint_01.exe
+gcc -Wall -Wextra -std=c11 check_points/02_global_position.c -o checkpoint_02.exe
+./checkpoint_02.exe

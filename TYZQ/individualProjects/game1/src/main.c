@@ -404,7 +404,7 @@ int main(void)
 
       if (hasSave)
       {
-        if (!confirmAction("确认开始新游戏吗?(将会覆盖旧存档)", &isYes))
+        if (!confirmAction("确认开始新游戏吗?(将会覆盖旧存档)[y/n]", &isYes))
         {
           return 0;
         }
